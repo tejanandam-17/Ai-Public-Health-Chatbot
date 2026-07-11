@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩺 AI Public Health Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+    <!-- Chat Container -->
+    <div class="chat-container" id="app">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🩺</span>
+                    <div>
+                        <h1>AI Health Assistant</h1>
+                        <p class="subtitle">Your Public Health Information Guide</p>
+                    </div>
+                </div>
+                <div class="status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-banner">
+            <div class="disclaimer-content">
+                <span class="disclaimer-icon">⚠️</span>
+                <p>
+                    <strong>Medical Disclaimer:</strong> This AI provides educational information only.
+                    In emergencies, call <strong>911</strong> immediately.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="quick-actions-scroll" id="quickActions">
+                <button class="quick-btn" data-query="What are the symptoms of COVID-19?">
+                    <span>🦠</span> COVID-19
+                </button>
+                <button class="quick-btn" data-query="Tell me about childhood vaccination schedule">
+                    <span>💉</span> Vaccines
+                </button>
+                <button class="quick-btn" data-query="How to maintain a balanced diet?">
+                    <span>🥗</span> Nutrition
+                </button>
+                <button class="quick-btn" data-query="How to manage anxiety and stress?">
+                    <span>🧠</span> Mental Health
+                </button>
+                <button class="quick-btn" data-query="How to properly wash hands?">
+                    <span>🧼</span> Hygiene
+                </button>
+                <button class="quick-btn" data-query="When should I get a health screening?">
+                    <span>🛡️</span> Prevention
+                </button>
+                <button class="quick-btn emergency-btn" data-query="I have chest pain and difficulty breathing">
+                    <span>🚨</span> Emergency
+                </button>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- Welcome Message -->
+            <div class="welcome-message" id="welcomeMessage">
+                <div class="welcome-icon">👋</div>
+                <h2>Welcome to AI Health Assistant!</h2>
+                <p class="welcome-text">I'm here to help you with health information and guidance.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🩺</div>
+                        <div class="feature-name">Symptoms</div>
+                        <div class="feature-desc">Check & get guidance</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💉</div>
+                        <div class="feature-name">Vaccines</div>
+                        <div class="feature-desc">Schedules & info</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🥗</div>
+                        <div class="feature-name">Nutrition</div>
+                        <div class="feature-desc">Dietary guidance</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧠</div>
+                        <div class="feature-name">Mental Health</div>
+                        <div class="feature-desc">Wellness support</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧼</div>
+                        <div class="feature-name">Hygiene</div>
+                        <div class="feature-desc">Prevention tips</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏥</div>
+                        <div class="feature-name">Diseases</div>
+                        <div class="feature-desc">Information & care</div>
+                    </div>
+                </div>
+
+                <div class="welcome-note">
+                    <strong>💡 Tip:</strong> Click a quick button above or type your question below.
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="messages"></div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text">AI is thinking...</span>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <textarea 
+                id="chatInput" 
+                placeholder="Type your health question here..." 
+                rows="2"
+                maxlength="500"
+            ></textarea>
+            <button id="sendButton" class="send-btn" title="Send message">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="chat-footer">
+            <p>© 2026 AI Public Health Chatbot | Powered by AI & NLP</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
